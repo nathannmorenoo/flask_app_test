@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meme Board</title>
+</head>
+<body>
+<h1>🔥 Meme Board 🔥</h1>
+<a href="{{ url_for('add_meme') }}">Add a Meme</a>
+<ul>
+    {% for meme in memes %}
+    <li>
+        <h3>{{ meme.title }}</h3>
+        <img src="{{ meme.image_url }}" alt="{{ meme.title }}" width="300">
+    </li>
+    {% else %}
+    <p>No memes yet! Add one 👇</p>
+    {% endfor %}
+</ul>
+</body>
+</html>
